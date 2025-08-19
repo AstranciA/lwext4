@@ -238,7 +238,11 @@ int ext4_fs_check_features(struct ext4_fs *fs, bool *read_only)
 	/*Check features_read_only*/
 	v = ext4_get32(&fs->sb, features_read_only);
 	v &= ~CONFIG_SUPPORTED_FRO_COM;
-	if (v) {
+	if (v & 2047) {
+		ext4_dbg(DEBUG_FS,
+			 DBG_WARN "incompatible:::"
+			 "[1111]v: %" PRIu32"\n",
+			 v);
 		ext4_dbg(DEBUG_FS, DBG_WARN
 			"sblock has unsupported features read only:\n");
 		ext4_fs_debug_features_ro(v);
